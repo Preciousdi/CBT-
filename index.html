@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT Examination System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<body>
+
+<!-- ================= START SCREEN ================= -->
+
+<div id="startScreen">
+
+    <div class="start-card">
+
+        <h1>Frontend Examination</h1>
+
+        <p>Click the button below to begin your examination. The exam is only 5 minutes long, and the timer will start immediately when you press "Start Examination." Good luck! 🎉  </p>
+
+        <button id="startBtn" class="start-btn">
+
+            ▶ Start Examination
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= EXAM PAGE ================= -->
+
+<div id="examPage">
+
+<div class="container">
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo-area">
+
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div>
+
+                <h2>CBT Examination</h2>
+
+                <span>Frontend Development Exam</span>
+
+            </div>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="timer">
+
+                <i class="fa-regular fa-clock"></i>
+
+                <div>
+
+                    <small>Time Left</small>
+
+                    <h3 id="timer">5:00</h3>
+
+                </div>
+
+            </div>
+
+            <div class="candidate">
+
+                <img src="https://i.pravatar.cc/60" alt="candidate">
+
+                <div>
+
+                    <h4>Balogun Preccious</h4>
+
+                    <small>Candidate</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ================= PROGRESS ================= -->
+
+    <section class="progress-section">
+
+        <div class="question-count">
+
+            Question <span id="currentQuestion">1</span> of
+            <span id="totalQuestion">20</span>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div class="progress"></div>
+
+        </div>
+
+        <div class="stats">
+
+            <span class="answered">
+                Answered:
+                <strong id="answered">0</strong>
+            </span>
+
+            <span class="review">
+                Review:
+                <strong id="review">0</strong>
+            </span>
+
+        </div>
+        
+
+    </section>
+
+    <!-- ================= MAIN ================= -->
+
+    <main>
+
+        <!-- LEFT SIDE -->
+
+        <section class="exam-area">
+
+            <div class="question-card">
+
+                <h2 id="questionTitle">
+
+                    What is your primary programming language?
+
+                </h2>
+
+                <p>Choose the correct answer.</p>
+
+                <div class="options">
+
+                    <label class="option">
+                        <input type="radio" name="answer">
+                        <span>A. JavaScript</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="answer">
+                        <span>B. Python</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="answer">
+                        <span>C. Java</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="answer">
+                        <span>D. C++</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="answer">
+                        <span>E. PHP</span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                
+                <button id="prevBtn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Previous
+                </button>
+
+                <button id="nextBtn">
+                    Next Question
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <button id="reviewBtn">
+                    <i class="fa-regular fa-flag"></i>
+                    Mark for Review
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- RIGHT SIDE -->
+
+        <aside>
+
+            <h2>Questions</h2>
+
+            <div class="legend">
+
+                <span><div class="box current"></div>Current</span>
+
+                <span><div class="box visited"></div>Visited</span>
+
+                <span><div class="box answered"></div>Answered</span>
+
+                <span><div class="box notvisited"></div>Not Visited</span>
+
+            </div>
+
+            <div class="question-grid" id="questionGrid">
+
+                <!-- JavaScript will create buttons -->
+
+            </div>
+
+            <div class="summary">
+
+                <div>
+                    <span>Answered</span>
+                    <strong id="ansCount">0</strong>
+                </div>
+
+                <div>
+                    <span>Visited</span>
+                    <strong id="visitCount">0</strong>
+                </div>
+
+                <div>
+                    <span>Review</span>
+                    <strong id="reviewCount">0</strong>
+                </div>
+
+                <div>
+                    <span>Not Visited</span>
+                    <strong id="notVisited">20</strong>
+                </div>
+
+            </div>
+
+            <button class="finish">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Finish Examination
+
+            </button>
+
+        </aside>
+
+    </main>
+
+   </div>
+</div>
+
+<!-- ================= FINISH EXAM MODAL ================= -->
+
+
+<!-- ================= FINISH EXAM MODAL ================= -->
+
+<div id="finishModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Finish Examination</h2>
+
+        <p>Are you sure you want to submit your examination?</p>
+
+        <div class="exam-summary">
+
+            <div>
+                <span>Answered</span>
+                <strong id="modalAnswered">0</strong>
+            </div>
+
+            <div>
+                <span>Remaining</span>
+                <strong id="modalRemaining">20</strong>
+            </div>
+
+        </div>
+
+        <div class="modal-buttons">
+
+            <button id="continueExam" class="continue-btn">
+                Continue Exam
+            </button>
+
+            <button id="submitExam" class="submit-btn">
+                Submit Exam
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
