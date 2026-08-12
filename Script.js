@@ -371,14 +371,15 @@ function loadQuestion(index) {
 
     });
 
-    currentQuestionNumber.textContent = currentQuestion + 1;
+  currentQuestionNumber.textContent = currentQuestion + 1;
 
-    updateProgress();
+updateProgress();
 
-    createQuestionPalette();
+createQuestionPalette();
 
-    updateStatistics();
+updateStatistics();
 
+prevBtn.disabled = currentQuestion === 0;
 }
 // =========================
 
@@ -881,18 +882,19 @@ document.getElementById("nextBtn").addEventListener("click", () => {
 // PREVIOUS BUTTON
 // ==========================
 
-document.getElementById("prevBtn").addEventListener("click", () => {
 
-    if (currentQuestion > 0) {
+prevBtn.addEventListener("click", () => {
 
-        currentQuestion--;
+    if (currentQuestion === 0) {
+        return;
+    }
 
-        
-        loadQuestion(currentQuestion);
+    currentQuestion--;
 
-    } 
+    loadQuestion(currentQuestion);
 
 });
+
 
 // =========================
 
@@ -907,6 +909,7 @@ document.getElementById("reviewBtn")
     createQuestionPalette();
 
     updateStatistics();
+
 
 });
 

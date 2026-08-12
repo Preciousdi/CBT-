@@ -679,18 +679,21 @@ main{
 
 /* Previous */
 
-#prevBtn{
-
-    background:#e2e8f0;
-
-    color:#334155;
-
+#prevBtn {
+    background: #dc99e9;
+    color: #334155;
 }
 
-#prevBtn:hover{
+#prevBtn:hover {
+    background: #bf3ee6;
+}
 
-    background:#cbd5e1;
-
+#prevBtn:disabled,
+#prevBtn:disabled:hover {
+    background: #e2e8f0;
+    color: #334155;
+    cursor: default;
+    transform: none;
 }
 
 /* Next */
@@ -1663,7 +1666,7 @@ button:focus,
     z-index: 99999;
 
 }
-
+g
 .modal-content{
 
     width: 420px;
@@ -1805,4 +1808,5 @@ button:focus,
 .submit-btn:hover{
    background-color: #28a309;
 }
+
 
